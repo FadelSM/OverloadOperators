@@ -32,9 +32,19 @@ public:
     }
 };
 
-//Overload operators + and << for the class complex
-//+ should add two complex numbers as (a+ib) + (c+id) = (a+c) + i(b+d)
-//<< should print a complex number in the format "a+ib"
+// Overload + operator to add two Complex numbers
+Complex operator+(const Complex& x, const Complex& y) {
+    Complex temp;
+    temp.a = x.a + y.a; // Add real parts
+    temp.b = x.b + y.b; // Add imaginary parts
+    return temp;
+}
+
+// Overload << operator to print in "a+ib" format
+ostream& operator<<(ostream& os, const Complex& c) {
+    os << c.a << "+i" << c.b;
+    return os;
+}
 
 int main()
 {
